@@ -1,1 +1,1 @@
-# oracle_plus_neo4j_graph_project
+# oracle_graph_project
