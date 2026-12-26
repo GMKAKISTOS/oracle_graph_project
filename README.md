@@ -161,6 +161,6 @@ FROM GRAPH_TABLE (facebook_graph
   COLUMNS (c.user_id AS mutual_id));
 ```
 
-### Known issue
+### Key update cascades
 
-The update trigger on `fb_users` does not cascade `user_id` changes. It only matches rows where `user1_id` **and** `user2_id` both equal the old ID, and no such rows exist in this data.
+An `AFTER UPDATE` trigger on `fb_users` copies a changed `user_id` into both `user1_id` and `user2_id` of `friendships`.
